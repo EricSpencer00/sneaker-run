@@ -2,30 +2,76 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1b2e" />
   <title>Sneaker Run</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Archivo+Black&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <div class="game-container">
-    <audio id="bgm" loop>
-      <source src="assets/Sneakers Run theme.mp3" type="audio/mpeg" />
-    </audio>
-    <canvas id="game" aria-label="Endless runner game canvas"></canvas>
-    <div class="hud">
-      <div class="hud-item">
-        <span class="hud-label">DIST</span>
-        <span id="distance" class="hud-value">0m</span>
-      </div>
-      <div class="hud-item">
-        <span class="hud-label">COINS</span>
-        <span id="coins" class="hud-value">0</span>
-      </div>
+<body data-phase="menu">
+  <audio id="bgm" loop preload="auto" src="assets/Sneakers%20Run%20theme.mp3"></audio>
+  <canvas id="game" aria-label="Sneaker Run, an endless runner"></canvas>
+
+  <div class="hud">
+    <div class="score"><span id="distance">0</span><small>m</small></div>
+    <div class="purse"><i class="coin"></i><span id="coins">0</span><b id="mult"></b></div>
+    <div class="meters">
+      <div id="heat" class="meter">Suits closing in</div>
+      <div id="shield" class="meter">Shield</div>
+      <div id="boost" class="meter">Boost</div>
     </div>
   </div>
+
+  <div class="tools">
+    <button id="mute" type="button" aria-label="Mute" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" /><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /><path class="cross" d="M16.5 9.5l5 5M21.5 9.5l-5 5" /></svg>
+    </button>
+    <button id="pause" type="button" aria-label="Pause">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M6 5h4v14H6zM14 5h4v14h-4z" /><path class="tri" d="M7 4l13 8-13 8z" /></svg>
+    </button>
+  </div>
+
+  <div id="district" class="district" aria-live="polite"></div>
+
+  <section class="screen menu">
+    <h1><span>Sneaker</span><span>Run</span></h1>
+    <p id="menu-best" class="best"></p>
+    <div id="dock" class="dock">
+      <ul class="controls keys">
+        <li><kbd>Space</kbd> Jump, twice in the air</li>
+        <li><kbd>↓</kbd> Slide, or drop from a jump</li>
+      </ul>
+      <ul class="controls touch">
+        <li><kbd>Left side</kbd> Slide</li>
+        <li><kbd>Right side</kbd> Jump, twice in the air</li>
+      </ul>
+      <button id="play" class="go" type="button">Run</button>
+      <p class="rule">Trip once and the suits close in. Trip again and they have you. Cars end it on the spot.</p>
+    </div>
+  </section>
+
+  <section class="screen pause">
+    <h2>Paused</h2>
+    <button id="resume" class="go" type="button">Keep running</button>
+  </section>
+
+  <!-- The result is the end label of a shoebox. -->
+  <section class="screen over" aria-live="polite">
+    <div id="over" class="label">
+      <header><b>Sneaker Run</b><span id="over-district"></span></header>
+      <h2 id="over-title"></h2>
+      <div class="size"><small>Distance, m</small><span id="over-distance">0</span><em>New best</em></div>
+      <dl>
+        <div><dt>Coins</dt><dd id="over-coins">0</dd></div>
+        <div><dt>Best, m</dt><dd id="over-best">0</dd></div>
+      </dl>
+      <div class="barcode" aria-hidden="true"></div>
+      <button id="again" class="go" type="button">Run again</button>
+    </div>
+  </section>
+
+  <script src="sim.js"></script>
+  <script src="render.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
